@@ -21,66 +21,96 @@ public class MainAppTest {
     // 2Тест на вычитание
     @Test(groups = {"arithmetic"})
     public void testSubtract() {
-        int result = app.subtract(10, 3);
-        Assert.assertEquals(result, 7);
+        int a = 10;
+        int b = 3;
+        int expected = 7;
+        int result = app.subtract(a, b);
+        Assert.assertEquals(result, expected);
     }
 
     // 3Тест на умножение
     @Test(groups = {"arithmetic"})
     public void testMultiply() {
-        int result = app.multiply(4, 5);
-        Assert.assertEquals(result, 20);
+        int a = 4;
+        int b = 5;
+        int expected = 20;
+        int result = app.multiply(a, b);
+        Assert.assertEquals(result, expected);
     }
 
     // 4Тест на деление
     @Test(groups = {"arithmetic"})
     public void testDivide() {
-        double result = app.divide(20, 4);
-        Assert.assertEquals(result, 5.0);
+        final float DELTA = 1e-5;
+        float a = 20.0;
+        float b = 4.0;
+        float expected = 5.0
+        float result = app.divide(a, b);
+        Assert.assertEquals(result, expected, DELTA);
     }
 
     // 5Тест на деление на ноль (исключение)
     @Test(groups = {"exception"}, expectedExceptions = ArithmeticException.class)
     public void testDivideByZero() {
-        app.divide(10, 0);
+        int a = 10;
+        int b = 0;
+        app.divide(a, b);
     }
 
     // 6Тест на чётность
     @Test(groups = {"logic"})
     public void testIsEven() {
-        Assert.assertTrue(app.isEven(8));
-        Assert.assertFalse(app.isEven(7));
+        int a = 8;
+        int b = 7;
+        bool expected = true;
+        bool expected2 = false;
+        Assert.assertTrue(app.isEven(a));
+        Assert.assertFalse(app.isEven(b));
     }
 
     // 7Тест факториала
     @Test(groups = {"logic"})
     public void testFactorial() {
-        Assert.assertEquals(app.factorial(5), 120);
+        int a = 5;
+        int expected = 120; 
+        int result = app.factorial(a);
+        Assert.assertEquals(result, expected);
     }
 
     // 8Тест факториала с отрицательным числом (исключение)
     @Test(groups = {"exception"}, expectedExceptions = IllegalArgumentException.class)
     public void testFactorialNegative() {
-        app.factorial(-1);
+        int a = -1;
+        app.factorial(-a);
     }
 
-    // 9️Тест на реверс строки
+    // 9Тест на реверс строки
     @Test(groups = {"string"})
     public void testReverseString() {
-        Assert.assertEquals(app.reverseString("abc"), "cba");
+        string a = "abc";
+        string expected = "cba";
+        string result  = app.reverseString(a);
+        Assert.assertEquals(result, expected);
     }
 
     // 10Тест на пустую строку
     @Test(groups = {"string"})
     public void testReverseEmptyString() {
-        Assert.assertEquals(app.reverseString(""), "");
+        string a = "";
+        string expected = "";
+        string result = app.reverseString(a);
+        Assert.assertEquals(result, expected);
     }
 
     // 11Тест на простое число
     @Test(groups = {"logic"})
     public void testIsPrime() {
-        Assert.assertTrue(app.isPrime(7));
-        Assert.assertFalse(app.isPrime(8));
+        int a = 7;
+        int b = 8;
+        bool expected = true;
+        bool expected = false;
+        Assert.assertTrue(app.isPrime(a));
+        Assert.assertFalse(app.isPrime(b));
     }
 
     // 12Тест с DataProvider (сложение разных чисел)
@@ -100,3 +130,4 @@ public class MainAppTest {
         Assert.assertEquals(result, expected);
     }
 }
+
